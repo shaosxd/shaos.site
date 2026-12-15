@@ -54,3 +54,13 @@ button:focus-visible { outline: 3px solid white; outline-offset: 5px; }
 
 .contact-btn {text-decoration:none;box-sizing:border-box}
 .site-heading {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Redes oficiales */
+.home {flex-direction:column;gap:clamp(22px,3.4vh,38px)}
+.shaos-social{display:flex;justify-content:center;gap:10px;width:100%;max-width:540px;margin:0 auto 32px}
+.home .shaos-social{margin:0}
+.shaos-social .network{display:flex;flex:1;align-items:center;justify-content:center;gap:10px;min-height:54px;border:1px solid rgba(var(--glow),.35);border-radius:16px;background:linear-gradient(118deg,rgba(var(--glow),.12),transparent 78%),#0a1020;color:#fff;text-decoration:none;font:700 15px/1.2 Inter,system-ui,sans-serif;transition:transform .2s,box-shadow .2s,border-color .2s}
+.network svg{filter:drop-shadow(0 0 6px rgba(var(--glow),.35))}
+.network span{color:rgb(var(--glow));font-size:16px}
+.shaos-social .network:is(:hover,:focus-visible){transform:translateY(-3px);border-color:rgb(var(--glow));box-shadow:0 5px 22px rgba(var(--glow),.2)}
+@media(max-width:700px){.home .shaos-social{order:-1;max-width:470px}.shaos-social{gap:6px}.shaos-social .network{flex-direction:column;gap:5px;font-size:12px;min-height:68px;border-radius:14px}.network span{display:none}}
