@@ -20,8 +20,7 @@ if (form) {
   while (submit.nextSibling) submit.nextSibling.remove();
   submit.insertAdjacentHTML('afterend', `
     <div role="status" aria-live="polite" data-status hidden></div>
-    <button type="button" class="direct-post" hidden>Continuar en Formspree ↗</button>
-    <p class="privacy-note">Tu propuesta se envía a Shaos a través de Formspree. <a href="/privacidad">Privacidad</a></p>`);
+    <p class="privacy-note">Envío mediante Formspree con protección de Google reCAPTCHA.  <a href="/privacidad">Privacidad</a></p>`);
   form.insertAdjacentHTML('afterend', `
     <section class="proposal-success" hidden tabindex="-1" aria-labelledby="thanks">
       <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="32" cy="32" r="29" stroke-opacity=".45" stroke-width="2"/><path d="m19 32 9 9 17-18" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -29,10 +28,33 @@ if (form) {
       <p>Recibí tu propuesta para ${channel}. Voy a revisarla y te voy a responder al correo que dejaste en el formulario.</p>
     </section>`);
   const thanks = form.nextElementSibling;
-  const direct = form.querySelector('.direct-post');
-  direct.addEventListener('click', () => {
-    if (form.reportValidity() && !submit.disabled) HTMLFormElement.prototype.submit.call(form);
-  });
+  const siteKey = '6LdIrEguAAAAAE01RTLcPJ8r4wwz2erBRaDWC3iB';
+  let api;
+  async function verifyProposal() {
+    let timer;
+    try {
+      if (!api) {
+        api = new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'https://www.google.com/recaptcha/api.js?render=' + siteKey;
+          script.onerror = () => { api = null; script.remove(); reject(); };
+          script.onload = () => {
+            if (window.grecaptcha) window.grecaptcha.ready(() => resolve(window.grecaptcha));
+            else { api = null; reject(); }
+          };
+          document.head.appendChild(script);
+        });
+      }
+      const token = await Promise.race([
+        api.then(client => client.execute(siteKey, {action:'submit'})),
+        new Promise((_,reject) => { timer = setTimeout(reject, 15000); })
+      ]);
+      if (!token) throw new Error();
+      return token;
+    } catch {
+      throw new Error('No pudimos verificar el envío con Google reCAPTCHA. Volvé a intentarlo.');
+    } finally { clearTimeout(timer); }
+  }
   const proposalType = form.querySelector('#proposal-type');
   const serverBudget = form.querySelector('#server-budget');
   const budgetInput = form.querySelector('#budget');
@@ -58,7 +80,7 @@ if (form) {
   for (const input of [brand, message]) {
     input.addEventListener('input', () => input.setCustomValidity(''));
   }
-  form.addEventListener('input', () => { direct.hidden = status.hidden = true; });
+  form.addEventListener('input', () => { status.hidden = true; });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (submit.disabled) return;
@@ -69,7 +91,6 @@ if (form) {
         return;
       }
     }
-    direct.hidden = true;
     const data = new URLSearchParams(new FormData(form));
     if (!data.get('_gotcha')) data.delete('_gotcha');
     const controls = Array.from(form.elements).filter(el => !el.disabled);
@@ -80,6 +101,7 @@ if (form) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 30000);
     try {
+      data.set("g-recaptcha-response", await verifyProposal());
       const response = await fetch(form.action, {method:'POST', body:data,
         headers:{Accept:'application/json'}, credentials:'omit',signal:controller.signal});
       const result = await response.json().catch(() => null);
@@ -102,7 +124,6 @@ if (form) {
       status.textContent = reason + ' Conservamos tu mensaje. También podés escribir a contact@shaos.site.';
       status.style.color = '#ffd5aa';
       status.hidden = false;
-      direct.hidden = !/captcha|antispam|HTTP 403|HTTP 200|conectarse/i.test(reason);
     } finally {
       clearTimeout(timeout);
       controls.forEach(el => el.disabled = false);
