@@ -142,3 +142,15 @@
   .home .enter-view:focus-within,.welcome a:focus-visible{animation:none}
 }
 @media(max-width:700px){.home .channel-grid .channel-card{--wait:0ms;--rise:16px}}
+
+.home .avatar-box{text-decoration:none;color:#fff}
+.watch-channel{position:absolute;top:16px;right:14px;display:flex;align-items:center;gap:6px;padding:8px 11px;border-radius:24px;font-size:12px;font-weight:750;background:#060817e6;border:1px solid #ffffff45;transition:border-color .2s,background .2s}
+.avatar-box:is(:hover,:focus-visible) .watch-channel{border-color:var(--accent);background:#09091a}
+.home-footer{background:#070b17de;position:relative;display:flex;justify-content:space-between;align-items:center;padding:36px max(5vw,(100vw - 1312px)/2);gap:22px;flex-wrap:wrap}
+.home-footer::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#ad48ff,#76e3ff,#47ec87,#ff419a)}
+.home-footer strong{font-size:24px;letter-spacing:-.05em;font-weight:900}
+.home-footer small{display:block;color:#b4bcd0;font-size:13px;margin-top:8px}
+.home-footer nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2.5vw,36px);justify-content:center}
+.home-footer a{color:#edf1ff;font-size:14px;text-decoration:none;padding:12px 0;font-weight:600}
+.home-footer a:hover{color:#95edff;text-decoration:underline}
+@media(max-width:800px){.home-footer{justify-content:center;text-align:center}.home-footer a{font-size:13px}}
