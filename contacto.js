@@ -86,7 +86,7 @@ if (form) {
     if (submit.disabled) return;
     for (const input of [brand, message]) {
       if (!input.value.trim()) {
-        input.setCustomValidity('Completá este campo.');
+        input.setCustomValidity(document.documentElement.lang === 'en' ? 'Please fill out this field.' : 'Completá este campo.');
         input.reportValidity();
         return;
       }
