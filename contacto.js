@@ -2,6 +2,19 @@
 const form = document.querySelector('.contact-form[data-channel]');
 if (form) {
   const channel = {shaosmc:'ShaosMC',shaosxd:'ShaosXD',shaoskrr:'Shaoskrr'}[form.dataset.channel];
+  const note = document.querySelector('.media-kit-note');
+  note?.insertAdjacentHTML('afterend', `
+    <aside class="media-kit-note contact-direct">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m3 6 9 7 9-7"/></svg>
+      <div><strong>Enviame un mensaje</strong>
+        <p>¿Tenés una idea para ${channel}? Escribime a<br><a class="contact-email" href="mailto:shaoscontact@gmail.com?subject=Propuesta%20para%20${channel}">shaoscontact@gmail.com</a></p>
+        <nav class="contact-social" aria-label="Redes oficiales de Shaos">
+<a class="network" href="https://kick.com/shaosxd" target="_blank" rel="me noopener noreferrer" style="--glow:91,255,46"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path fill="#53fc18" d="M2 2h7v7h2V6h3V2h8v7h-3v2h-3v2h3v2h3v7h-8v-4h-3v-3H9v7H2z"/></svg><span>Kick</span></a>
+<a class="network" href="https://www.instagram.com/shaosxd/" target="_blank" rel="me noopener noreferrer" style="--glow:255,75,162"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="1" x2=".8" y2="0"><stop stop-color="#ffcf57"/><stop offset=".5" stop-color="#ff397a"/><stop offset="1" stop-color="#b066ff"/></linearGradient></defs><g fill="none" stroke="url(#ig)" stroke-width="2.3"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/></g><circle cx="18" cy="6" r="1.4" fill="#ef68bd"/></svg><span>Instagram</span></a>
+<a class="network" href="https://www.tiktok.com/@shaosxd" target="_blank" rel="me noopener noreferrer" style="--glow:37,233,235"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path fill="#25f4ee" transform="translate(-1 -0.6)" d="M13 2h3.5A5.6 5.6 0 0 0 22 7.5V11a9 9 0 0 1-5.5-1.9V16A6.6 6.6 0 1 1 10 9.4V13a3 3 0 1 0 3 3Z"/><path fill="#fe2c55" transform="translate(1 0.6)" d="M13 2h3.5A5.6 5.6 0 0 0 22 7.5V11a9 9 0 0 1-5.5-1.9V16A6.6 6.6 0 1 1 10 9.4V13a3 3 0 1 0 3 3Z"/><path fill="white" transform="translate(0 0)" d="M13 2h3.5A5.6 5.6 0 0 0 22 7.5V11a9 9 0 0 1-5.5-1.9V16A6.6 6.6 0 1 1 10 9.4V13a3 3 0 1 0 3 3Z"/></svg><span>TikTok</span></a>
+</nav>
+      </div>
+    </aside>`);
   form.removeAttribute('action');
   form.setAttribute('method','dialog');
   form.querySelectorAll('input[type=hidden],.honeypot').forEach(node=>node.remove());
@@ -17,6 +30,7 @@ if (form) {
             <noscript>Escribime directamente al correo de arriba.</noscript>
             <p class="privacy-note">Tu propuesta se prepara en este dispositivo. <a href="/privacidad">Privacidad</a></p>
           `;
+
   const mail = 'shaoscontact@gmail.com';
   const proposalType = form.querySelector('#proposal-type');
   const serverBudget = form.querySelector('#server-budget');

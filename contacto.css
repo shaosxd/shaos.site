@@ -202,3 +202,13 @@ body.channel-page .collab-item:hover {
 .draft-contact a{color:inherit}
 .draft-contact button{background:none;border:0;color:var(--accent);font:inherit;font-weight:800;cursor:pointer;padding:8px 0}
 .contact-form [data-manual]{width:100%;background:#172237;color:#fff;border-radius:10px;padding:10px}
+
+.media-kit-note.contact-direct{margin-top:14px}
+.contact-direct>svg{color:var(--accent);flex:none;margin-top:1px}
+.contact-direct>div{min-width:0}
+.contact-email{color:var(--accent);font-weight:750;overflow-wrap:anywhere}
+.contact-email:hover{text-decoration:underline}
+.contact-social{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.contact-social .network{display:inline-flex;align-items:center;gap:6px;border-radius:10px;background:#070b17a6;color:#fff;font-size:12px;font-weight:700;padding:9px 10px;border:1px solid #ffffff20;transition:background .16s,border-color .16s}
+.contact-social .network:is(:hover,:focus-visible){background:rgba(var(--glow),.13);border-color:rgb(var(--glow))}
+@media(max-width:1100px){.contact-social .network{width:42px;height:42px;justify-content:center}.contact-social .network span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
