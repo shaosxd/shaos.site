@@ -8,11 +8,11 @@
  */
 
 // Cuando estén listas las páginas de contacto, completar cada ruta aquí.
-// Ejemplos: "contacto-shaoskrr.html" o "mailto:correo@ejemplo.com".
+// Ejemplos: "shaoskrr" o "mailto:correo@ejemplo.com".
 const CONTACT_DESTINATIONS = {
-  shaoskrr: "contacto-shaoskrr.html",
-  shaosmc: "contacto-shaosmc.html",
-  shaosxd: "contacto-shaosxd.html"
+  shaoskrr: "shaoskrr",
+  shaosmc: "shaosmc",
+  shaosxd: "shaosxd"
 };
 
 const CHANNEL_NAMES = {
@@ -36,7 +36,7 @@ function openContact(channel) {
   const destination = CONTACT_DESTINATIONS[channel].trim();
   if (destination) {
     // Los enlaces de contacto se definen manualmente aquí.
-    const isSafe = destination.startsWith("https://") ||
+    const isSafe = /^(shaosmc|shaoskrr|shaosxd)$/.test(destination) || destination.startsWith("https://") ||
       destination.startsWith("mailto:") ||
       /^[a-z0-9][a-z0-9/_.-]*\.html(?:[?#].*)?$/i.test(destination);
     if (isSafe) window.location.href = destination;
