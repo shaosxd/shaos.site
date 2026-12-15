@@ -86,7 +86,7 @@
           <p>Contanos tu idea para Shaoskrr. Responderemos a las propuestas que sean compatibles con el contenido y la audiencia del canal.</p>
           <div class="media-kit-note"><span class="media-icon" aria-hidden="true">↗</span><div><strong>¿Necesitás datos más recientes?</strong><p>Las estadísticas actualizadas y la información adicional de audiencia están disponibles a pedido mediante este formulario.</p></div></div>
         </div>
-        <div class="form-wrap"><p class="success-note" role="status">Tu propuesta fue enviada. ¡Gracias por escribir!</p>
+        <div class="form-wrap">
           <form class="contact-form" method="POST" data-channel="shaoskrr" action="https://formsubmit.co/shaoscontact@gmail.com">
             <input type="hidden" name="Canal" value="Shaoskrr">
             <input type="hidden" name="_subject" value="Propuesta comercial para Shaoskrr · shaos.site">
@@ -99,6 +99,11 @@
             <div class="field server-budget" id="server-budget" hidden><label for="budget">Presupuesto estimado del servidor (USD)</label><input id="budget" type="number" min="1" step="1" inputmode="numeric" name="Presupuesto estimado (USD)" placeholder="Ej. 3000" disabled><small>Solo se solicita para propuestas de servidores de Minecraft.</small></div>
             <div class="field"><label for="message">Mensaje</label><textarea id="message" name="Mensaje" rows="4" maxlength="4500" placeholder="Contanos brevemente qué te gustaría promocionar..." required></textarea></div>
             <button type="submit" class="submit-btn">Enviar propuesta <span aria-hidden="true">↗</span></button>
+            <div style="grid-column:1/-1;line-height:1.55;font-size:15px;overflow-wrap:anywhere">
+              <div role="status" aria-live="polite" data-status></div>
+              <div data-backup hidden><button type="button" data-copy style="cursor:pointer;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;padding:10px;margin:8px 0">Copiar propuesta</button></div>
+              Correo directo: <a data-direct style="color:inherit;text-decoration:underline" href="mailto:shaoscontact@gmail.com">shaoscontact@gmail.com</a>
+            </div>
             <p class="privacy-note">Sin registro previo. El envío puede requerir una comprobación antispam. Al enviar, aceptás el tratamiento de los datos para responder la propuesta. <a href="privacidad">Privacidad</a>.</p>
           </form>
         </div>
@@ -106,6 +111,6 @@
     </main>
     <footer class="site-footer"><span><strong>SHAOS.SITE</strong> · © <span data-current-year>2026</span></span><a href="/">Volver a los canales ↑</a></footer>
   </div>
-  <script src="script.js" defer></script><script src="contacto.js" defer></script>
+  <script src="script.js" defer></script><script src="contacto.js?v=2" defer></script>
 </body>
 </html>

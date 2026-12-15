@@ -1,6 +1,6 @@
 /* SHAOS.SITE — Formulario comercial compartido.
  * Cambiá solo estos correos cuando estén listos los contactos individuales.
- * El CAPTCHA de FormSubmit está activado por defecto en el HTML.
+ * Envío AJAX con alternativa de contacto directo.
  */
 const CHANNEL_EMAILS = Object.freeze({
   shaoskrr: 'shaoscontact@gmail.com',
@@ -28,9 +28,66 @@ if (form) {
   }
   proposalType?.addEventListener('change', updateProposalFields);
   updateProposalFields();
-  if (new URLSearchParams(window.location.search).get('enviado') === '1') {
-    document.querySelector('.success-note')?.classList.add('is-visible');
+
+  const submit = form.querySelector('[type=submit]');
+  const status = form.querySelector('[data-status]');
+  const backup = form.querySelector('[data-backup]');
+  const copy = form.querySelector('[data-copy]');
+  const address = form.querySelector('[data-direct]');
+  const details = () => Array.from(new FormData(form))
+    .filter(([key,value]) => !key.startsWith('_') && value)
+    .map(([key,value]) => key + ': ' + value).join('\n');
+  function prepareEmail() {
+    const text = details();
+    address.href = 'mailto:' + mail + '?subject=' + encodeURIComponent(form.elements._subject.value)
+      + (encodeURIComponent(text).length < 1600 ? '&body=' + encodeURIComponent(text) : '');
   }
+  address.addEventListener('click', prepareEmail);
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(details());
+      status.textContent = 'Propuesta copiada. Pegala en tu correo y enviala a ' + mail;
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = details();
+      area.readOnly = true;
+      backup.append(area);
+      area.select();
+      status.textContent = 'Copiá el texto seleccionado y pegalo en tu correo.';
+    }
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submit.disabled || form.elements._honey.value) return;
+    const payload = new FormData(form);
+    payload.delete('_next');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
+    submit.disabled = true;
+    status.textContent = 'Enviando propuesta…';
+    backup.hidden = true;
+    const fields = Array.from(form.elements).filter(el => !el.disabled && el !== copy);
+    fields.forEach(el => el.disabled = true);
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/' + mail, {
+        method: 'POST', headers: {Accept:'application/json'}, body: payload, signal: controller.signal
+      });
+      if (!response.ok) throw Error();
+      const result = await response.json();
+      if (result.success !== true && result.success !== 'true') throw Error();
+      form.reset();
+      status.textContent = 'El servicio aceptó tu propuesta. ¡Gracias por escribir!';
+    } catch {
+      status.textContent = 'No pudimos confirmar el envío. Tu propuesta sigue acá. Podés copiarla y enviarla por correo.';
+      backup.hidden = false;
+    } finally {
+      clearTimeout(timer);
+      fields.forEach(el => el.disabled = false);
+      submit.disabled = false;
+      updateProposalFields();
+    }
+  });
+
 }
 
 const yearLabel = document.querySelector("[data-current-year]");
