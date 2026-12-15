@@ -51,3 +51,6 @@ button:focus-visible { outline: 3px solid white; outline-offset: 5px; }
 @media (max-width:700px) { .home { padding:28px 18px 46px; } .channel-grid {grid-template-columns:1fr; max-width:470px; gap:28px;} .channel-card { min-height:unset; } .avatar-box { height:315px; flex:none; padding:12px 0 0;} .avatar-box img { max-width:310px; height:300px; } .card-body {padding: 0 24px 23px;} .channel-name {font-size:2.8rem;} .subscribers,.subscribers strong {font-size:1rem;} .channel-description {font-size:1rem; min-height:unset; margin-bottom:22px;} .separator {margin:19px auto 16px;} .contact-btn {min-height:61px;} .scene {background-position:45% center;} }
 @media (max-width:390px) { .channel-name {font-size:2.5rem;} .card-body {padding-left:16px;padding-right:16px;} .avatar-box {height:285px;} .avatar-box img {height:275px;} }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+
+.contact-btn {text-decoration:none;box-sizing:border-box}
+.site-heading {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
