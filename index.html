@@ -27,12 +27,16 @@
   </script>
 <link rel="canonical" href="https://shaos.site/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://shaos.site/","name":"Shaos","publisher":{"@type":"Person","@id":"https://shaos.site/shaos#shaos","name":"Shaos","image":"https://shaos.site/assets/skin.png","url":"https://shaos.site/shaos","description":"Shaos es un creador argentino de videos de Minecraft y el youtuber detrás de ShaosMC, Shaoskrr y ShaosXD.","sameAs":["https://www.youtube.com/@ShaosMC","https://www.youtube.com/@Shaoskrr","https://www.youtube.com/@ShaosXD","https://kick.com/shaosxd","https://www.instagram.com/shaosxd/","https://www.tiktok.com/@shaosxd"]}}</script>
-<script>if(location.protocol.startsWith('http')&&location.pathname.endsWith('.html'))history.replaceState(null,'','/'+location.search+location.hash)</script></head>
+<script>if(location.protocol.startsWith('http')&&location.pathname.endsWith('.html'))history.replaceState(null,'','/'+location.search+location.hash)</script>  <link rel="stylesheet" href="portada.css?v=1">
+</head>
 <body>
   <div class="scene" aria-hidden="true"></div>
   <div class="scene-shade" aria-hidden="true"></div>
 
-  <main class="home" aria-label="Seleccioná un canal de Shaos"><h1 class="site-heading">Shaos | ShaosMC, Shaoskrr y ShaosXD</h1>
+  <main class="home" aria-label="Seleccioná un canal de Shaos">
+    <header class="choose">
+      <h1>¿Qué <span>canal</span> te interesa?</h1>
+    </header>
     <div class="channel-grid">
       <!-- 1: Shaoskrr -->
       <article class="channel-card channel-card--krr" aria-labelledby="title-krr">
@@ -97,7 +101,18 @@
 <a class="network" href="https://www.instagram.com/shaosxd/" target="_blank" rel="me noopener noreferrer" style="--glow:255,75,162"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="1" x2=".8" y2="0"><stop stop-color="#ffcf57"/><stop offset=".5" stop-color="#ff397a"/><stop offset="1" stop-color="#b066ff"/></linearGradient></defs><g fill="none" stroke="url(#ig)" stroke-width="2.3"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/></g><circle cx="18" cy="6" r="1.4" fill="#ef68bd"/></svg>Instagram<span aria-hidden="true">↗</span></a>
 <a class="network" href="https://www.tiktok.com/@shaosxd" target="_blank" rel="me noopener noreferrer" style="--glow:37,233,235"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><path fill="#25f4ee" transform="translate(-1 -0.6)" d="M13 2h3.5A5.6 5.6 0 0 0 22 7.5V11a9 9 0 0 1-5.5-1.9V16A6.6 6.6 0 1 1 10 9.4V13a3 3 0 1 0 3 3Z"/><path fill="#fe2c55" transform="translate(1 0.6)" d="M13 2h3.5A5.6 5.6 0 0 0 22 7.5V11a9 9 0 0 1-5.5-1.9V16A6.6 6.6 0 1 1 10 9.4V13a3 3 0 1 0 3 3Z"/><path fill="white" transform="translate(0 0)" d="M13 2h3.5A5.6 5.6 0 0 0 22 7.5V11a9 9 0 0 1-5.5-1.9V16A6.6 6.6 0 1 1 10 9.4V13a3 3 0 1 0 3 3Z"/></svg>TikTok<span aria-hidden="true">↗</span></a>
 </nav>
-</main><footer style="text-align:center;padding:0 20px 36px;line-height:1.6">Shaos es un creador argentino de videos de Minecraft y el youtuber detrás de ShaosMC, Shaoskrr y ShaosXD. <a style="color:#9feaff" href="shaos">Sobre Shaos</a></footer>
+
+    <section class="bio" id="sobre-mi" aria-labelledby="bio-title">
+      <div class="bio-art"><img src="assets/skin.png" alt="Mi skin de Minecraft con lentes negros y bordes de arcoíris" loading="lazy"></div>
+      <div class="bio-text">
+        <span class="bio-label">Sobre mí</span>
+        <h2 id="bio-title">¡Soy Shaos!</h2>
+        <p>Soy un creador argentino de Minecraft y estoy detrás de <b>Shaoskrr</b>, <b>ShaosMC</b> y <b>ShaosXD</b>.</p>
+        <p>Si alguna vez te preguntaste cuánto durarías en un mundo de TNT o qué pasaría si un aldeano se enfrentara a un detector de mentiras, ya somos dos.</p>
+        <a href="shaos">Conocé mi perfil <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
 
   <!-- Mensaje temporal: se usa hasta definir las 3 rutas de contacto. -->
   <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">

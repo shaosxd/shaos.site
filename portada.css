@@ -1,0 +1,24 @@
+.home{padding-top:clamp(26px,4vh,50px);padding-bottom:64px}
+.choose{order:-2;text-align:center}
+.choose h1,.bio h2{font-size:clamp(36px,4.1vw,61px);font-weight:900;letter-spacing:-.052em;line-height:1.12;margin:0}
+.choose span{background:linear-gradient(105deg,#d5a1ff 5%,#80e8ff 55%,#70ffad);background-clip:text;-webkit-background-clip:text;color:transparent}
+.bio{width:100%;margin-top:clamp(12px,3vw,42px);display:grid;grid-template-columns:42% 1fr;align-items:center;isolation:isolate;overflow:hidden;border-radius:28px;border:1px solid #889aff50;background:radial-gradient(ellipse at 18% 85%,#5325a04d,transparent 55%),linear-gradient(120deg,#14203e,#080e20 68%);position:relative}
+.bio:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent,#090f21 55%),url('assets/voxel-landscape.svg') left center/cover;opacity:.48}
+.bio-art{position:relative;display:grid;place-items:center;background:radial-gradient(ellipse closest-side,#51cbff55,transparent)}
+.bio-art:before{content:'';position:absolute;width:58%;aspect-ratio:1;border-radius:50%;border:1px solid #82efff44;box-shadow:0 0 0 16px #7edcff0a,0 0 0 42px #9966ff0c,inset 0 0 75px #85deff24}
+.bio-art:after{content:'';position:absolute;left:16%;top:32%;width:9px;height:9px;background:#8efbea;box-shadow:25px -32px #be94ff,16vw 11vw #bd8bff,22vw -1vw #fe91d6,1vw 10vw #91aeff}
+.bio-art img{position:relative;width:75%;height:clamp(320px,31vw,435px);object-fit:contain;filter:drop-shadow(0 15px 18px #02061799)}
+.bio-text{padding:48px clamp(28px,6vw,96px) 48px 0}
+.bio-label{display:flex;align-items:center;gap:11px;text-transform:uppercase;color:#9defff;font:800 13px/1.2 Inter,system-ui;letter-spacing:.17em;margin-bottom:14px}
+.bio-label:before{content:'';width:8px;height:8px;background:#b975ff;box-shadow:12px 0 #60ed99,24px 0 #ff58b0;margin-right:24px}
+.bio p{font-size:clamp(16px,1.3vw,19px);line-height:1.6;color:#d1d9ed;margin:14px 0 0}
+.bio b{color:#d9adff}.bio b:nth-of-type(2){color:#81f6a6}.bio b:nth-of-type(3){color:#ff95d2}
+.bio a{display:inline-flex;align-items:center;gap:18px;margin-top:25px;padding:13px 21px;background:#ebfaff;color:#09162c;font-weight:800;text-decoration:none;border-radius:13px;transition:box-shadow .2s}
+.bio a span{font-size:22px;line-height:1}.bio a:hover,.bio a:focus-visible{box-shadow:0 0 24px #7bdfff65}
+@media(max-width:700px){
+.choose h1{font-size:clamp(24px,7.5vw,40px)}
+.bio{max-width:470px;grid-template-columns:100%;text-align:center}
+.bio-art img{height:240px}.bio-art:before{width:180px}.bio-art:after{box-shadow:16px -19px #be94ff,57vw 82px #bc82ff}
+.bio-text{padding:0 22px 30px}.bio-label{justify-content:center}.bio:before{background:linear-gradient(transparent,#080e20 50%),url('assets/voxel-landscape.svg') center top/auto 330px no-repeat}
+}
+@media(forced-colors:active){.choose span{color:CanvasText}}
