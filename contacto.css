@@ -218,3 +218,12 @@ body.channel-page .collab-item:hover {
 .video-card .video-info>span:first-child{white-space:normal;line-height:1.45;font-size:14px;overflow-wrap:anywhere}
 .video-grid .video-card{display:flex;flex-direction:column}
 .video-info .video-action{margin-top:auto;font-size:12px}
+
+.contact-form[hidden],.proposal-success[hidden],.direct-post[hidden]{display:none!important}
+.proposal-success{display:grid;align-content:center;justify-items:center;gap:18px;text-align:center;padding:clamp(24px,4vw,50px) 22px;min-height:100%;background:color-mix(in srgb,var(--accent) 5%,transparent);border:1px solid color-mix(in srgb,var(--accent) 27%,transparent);border-radius:20px}
+.proposal-success svg,.direct-post{color:var(--accent)}
+.proposal-success h3{font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.045em;margin:0;color:white;text-wrap:balance}
+.proposal-success p{color:#cbd5e1;max-width:38ch;line-height:1.65;margin:0;text-wrap:pretty}
+.direct-post{background:none;font:inherit;cursor:pointer;padding:10px;border:1px solid currentColor;border-radius:12px}
+@media(prefers-reduced-motion:no-preference){.proposal-success svg{animation:confirm-in .4s ease-out}}
+@keyframes confirm-in{from{opacity:0;transform:scale(.75)}}

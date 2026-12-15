@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="assets/shaoskrr.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="contacto.css?v=videos4">
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="contacto.css?v=envio6">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z5P54LYRYN"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-Z5P54LYRYN');</script>
 <link rel="canonical" href="https://shaos.site/shaoskrr">
@@ -89,15 +89,13 @@
         <div class="form-wrap">
           <form class="contact-form" method="POST" data-channel="shaoskrr" action="https://formspree.io/f/maqzeeew">
             <input type="hidden" name="Canal" value="Shaoskrr">
-            <input type="hidden" name="_subject" value="Propuesta comercial para Shaoskrr · shaos.site">
-            <input type="hidden" name="_next" value="https://shaos.site/shaoskrr?enviado=1">
-            <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="honeypot" aria-hidden="true">
-            <!-- CAPTCHA de FormSubmit ACTIVO: no añadir _captcha=false. -->
+            <input type="hidden" name="subject" value="Propuesta comercial para Shaoskrr · shaos.site">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="honeypot" aria-hidden="true">
             <div class="field"><label for="brand">Empresa o proyecto</label><input id="brand" type="text" name="Empresa o proyecto" required maxlength="120" placeholder="Nombre de la empresa" autocomplete="organization"></div>
             <div class="field"><label for="email">Correo electrónico</label><input id="email" type="email" name="email" required maxlength="200" placeholder="contacto@empresa.com" autocomplete="email"></div>
-            <div class="field"><label for="proposal-type">Tipo de propuesta</label><select id="proposal-type" name="Tipo de propuesta" required><option value="" selected disabled>Seleccioná una opción</option><option value="Marca o agencia">Marca o agencia</option><option value="Servidor de Minecraft">Servidor de Minecraft</option><option value="Otra colaboración">Otra colaboración</option></select></div>
-            <div class="field server-budget" id="server-budget" hidden><label for="budget">Presupuesto estimado del servidor (USD)</label><input id="budget" type="number" min="1" step="1" inputmode="numeric" name="Presupuesto estimado (USD)" placeholder="Ej. 3000" disabled><small>Solo se solicita para propuestas de servidores de Minecraft.</small></div>
-            <div class="field"><label for="message">Mensaje</label><textarea id="message" name="Mensaje" rows="4" maxlength="4500" placeholder="Contanos brevemente qué te gustaría promocionar..." required></textarea></div>
+            <div class="field"><label for="proposal-type">Tipo de propuesta</label><select id="proposal-type" name="Tipo" required><option value="" selected disabled>Seleccioná una opción</option><option value="Marca o agencia">Marca o agencia</option><option value="Servidor de Minecraft">Servidor de Minecraft</option><option value="Otra colaboración">Otra colaboración</option></select></div>
+            <div class="field server-budget" id="server-budget" hidden><label for="budget">Presupuesto estimado del servidor (USD)</label><input id="budget" type="number" min="1" step="1" inputmode="numeric" name="Presupuesto_USD" placeholder="Ej. 3000" disabled><small>Solo se solicita para propuestas de servidores de Minecraft.</small></div>
+            <div class="field"><label for="message">Mensaje</label><textarea id="message" name="message" rows="4" maxlength="4500" placeholder="Contanos brevemente qué te gustaría promocionar..." required></textarea></div>
             <button type="submit" class="submit-btn">Enviar propuesta <span aria-hidden="true">↗</span></button>
             <div style="grid-column:1/-1;line-height:1.55;font-size:15px;overflow-wrap:anywhere">
               <div role="status" aria-live="polite" data-status></div>
@@ -111,6 +109,6 @@
     </main>
     <footer class="site-footer"><span><strong>SHAOS.SITE</strong> · © <span data-current-year>2026</span></span><a href="/#canales">Volver a los canales ↑</a></footer>
   </div>
-  <script src="script.js" defer></script><script src="contacto.js?v=contact3" defer></script>
+  <script src="script.js" defer></script><script src="contacto.js?v=envio6" defer></script>
 </body>
 </html>

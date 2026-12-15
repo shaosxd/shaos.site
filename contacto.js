@@ -16,16 +16,23 @@ if (form) {
       </div>
     </aside>`);
 
-  form.action = 'https://formspree.io/f/maqzeeew';
-  form.method = 'post';
-  form.querySelectorAll('input[type=hidden]').forEach(el => el.remove());
-  const trap = form.querySelector('.honeypot');
-  if (trap) trap.name = '_gotcha';
   const submit = form.querySelector('button[type=submit]');
   while (submit.nextSibling) submit.nextSibling.remove();
   submit.insertAdjacentHTML('afterend', `
     <div role="status" aria-live="polite" data-status hidden></div>
+    <button type="button" class="direct-post" hidden>Continuar en Formspree ↗</button>
     <p class="privacy-note">Tu propuesta se envía a Shaos a través de Formspree. <a href="/privacidad">Privacidad</a></p>`);
+  form.insertAdjacentHTML('afterend', `
+    <section class="proposal-success" hidden tabindex="-1" aria-labelledby="thanks">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="32" cy="32" r="29" stroke-opacity=".45" stroke-width="2"/><path d="m19 32 9 9 17-18" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3 id="thanks">¡Gracias por contactarme!</h3>
+      <p>Recibí tu propuesta para ${channel}. Voy a revisarla y te voy a responder al correo que dejaste en el formulario.</p>
+    </section>`);
+  const thanks = form.nextElementSibling;
+  const direct = form.querySelector('.direct-post');
+  direct.addEventListener('click', () => {
+    if (form.reportValidity() && !submit.disabled) HTMLFormElement.prototype.submit.call(form);
+  });
   const proposalType = form.querySelector('#proposal-type');
   const serverBudget = form.querySelector('#server-budget');
   const budgetInput = form.querySelector('#budget');
@@ -51,7 +58,7 @@ if (form) {
   for (const input of [brand, message]) {
     input.addEventListener('input', () => input.setCustomValidity(''));
   }
-  form.addEventListener('input', () => { status.hidden = true; });
+  form.addEventListener('input', () => { direct.hidden = status.hidden = true; });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (submit.disabled) return;
@@ -62,9 +69,9 @@ if (form) {
         return;
       }
     }
-    const data = new FormData(form);
-    data.set('Canal', channel);
-    data.set('subject','Propuesta comercial para ' + channel + ' · shaos.site');
+    direct.hidden = true;
+    const data = new URLSearchParams(new FormData(form));
+    if (!data.get('_gotcha')) data.delete('_gotcha');
     const controls = Array.from(form.elements).filter(el => !el.disabled);
     controls.forEach(el => el.disabled = true);
     submit.textContent = 'Enviando…';
@@ -75,21 +82,34 @@ if (form) {
     try {
       const response = await fetch(form.action, {method:'POST', body:data,
         headers:{Accept:'application/json'}, credentials:'omit',signal:controller.signal});
-      const result = await response.json();
-      if (!response.ok || result.ok === false || result.errors?.length) throw Error();
+      const result = await response.json().catch(() => null);
+      if (!response.ok || response.redirected || result?.ok !== true || result.error || result.errors?.length) {
+        const detail = JSON.stringify(result || {});
+        const reason = /captcha|challenge/i.test(detail) ? 'Falta completar la verificación antispam.'
+          : response.status === 429 ? 'Hay demasiados intentos. Probá más tarde.'
+          : response.status === 422 ? 'Revisá los datos de la propuesta y el correo.'
+          : 'Formspree no confirmó la recepción.';
+        throw new Error(reason + ' (HTTP ' + response.status + ')');
+      }
       form.reset();
-      status.textContent = '¡Gracias! Recibimos tu propuesta para ' + channel + '.';
-      status.style.color = 'var(--accent)';
-    } catch {
-      status.textContent = 'No pudimos confirmar el envío. Tu propuesta sigue acá. Podés reintentar o escribir a contact@shaos.site.';
+      form.hidden = true;
+      thanks.hidden = false;
+      thanks.focus({preventScroll:true});
+      thanks.scrollIntoView({block:'nearest'});
+    } catch (error) {
+      const reason = error.name === 'AbortError' ? 'El envío tardó demasiado y no se pudo confirmar.'
+        : error instanceof TypeError ? 'El navegador no pudo conectarse con Formspree.' : error.message;
+      status.textContent = reason + ' Conservamos tu mensaje. También podés escribir a contact@shaos.site.';
       status.style.color = '#ffd5aa';
+      status.hidden = false;
+      direct.hidden = !/captcha|antispam|HTTP 403|HTTP 200|conectarse/i.test(reason);
     } finally {
       clearTimeout(timeout);
       controls.forEach(el => el.disabled = false);
       updateProposalFields();
       submit.innerHTML = label;
       form.removeAttribute('aria-busy');
-      status.hidden = false;
+
     }
   });
 }
