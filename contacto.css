@@ -191,3 +191,14 @@ body.channel-page .collab-item:hover {
   body.channel-page.motion-enabled .reach-card::after{display:none!important;}
   body.channel-page.motion-enabled .bar-track>span{transform:none!important;}
 }
+
+.draft-options,.draft-contact{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.draft-options button{flex:1 1 195px;gap:10px;padding:12px}
+.draft-options .other-mail{color:white;background:rgba(var(--accent-rgb),.08);border:1px solid rgba(var(--accent-rgb),.5);box-shadow:none}
+.draft-help,.contact-form [data-status],.draft-contact{margin:0;font-size:14px;line-height:1.6;color:#dce2ef}
+.contact-form [data-status]:empty,.contact-form [hidden]{display:none!important}
+.contact-form [data-status]:not(:empty){background:rgba(var(--accent-rgb),.09);padding:12px;border-radius:10px}
+.draft-contact{justify-content:space-between;overflow-wrap:anywhere}
+.draft-contact a{color:inherit}
+.draft-contact button{background:none;border:0;color:var(--accent);font:inherit;font-weight:800;cursor:pointer;padding:8px 0}
+.contact-form [data-manual]{width:100%;background:#172237;color:#fff;border-radius:10px;padding:10px}

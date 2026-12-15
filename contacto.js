@@ -1,20 +1,23 @@
-/* SHAOS.SITE — Formulario comercial compartido.
- * Cambiá solo estos correos cuando estén listos los contactos individuales.
- * Envío AJAX con alternativa de contacto directo.
- */
-const CHANNEL_EMAILS = Object.freeze({
-  shaoskrr: 'shaoscontact@gmail.com',
-  shaosmc: 'shaoscontact@gmail.com',
-  shaosxd: 'shaoscontact@gmail.com'
-});
-
+// Preparación local. El visitante revisa y envía desde su correo.
 const form = document.querySelector('.contact-form[data-channel]');
 if (form) {
-  const channel = form.getAttribute('data-channel');
-  const mail = CHANNEL_EMAILS[channel];
-  if (mail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) {
-    form.action = 'https://formsubmit.co/' + mail;
-  }
+  const channel = {shaosmc:'ShaosMC',shaosxd:'ShaosXD',shaoskrr:'Shaoskrr'}[form.dataset.channel];
+  form.removeAttribute('action');
+  form.setAttribute('method','dialog');
+  form.querySelectorAll('input[type=hidden],.honeypot').forEach(node=>node.remove());
+  const oldButton = form.querySelector('button[type=submit]');
+  while(oldButton.nextSibling) oldButton.nextSibling.remove();
+  oldButton.outerHTML = `<p class="draft-help">Elegí dónde abrir tu propuesta. Revisala y pulsá <strong>Enviar</strong> en tu correo.</p>
+<div class="draft-options"><button disabled type="submit" value="gmail" class="submit-btn">Abrir en Gmail <span aria-hidden="true">↗</span></button>
+              <button disabled type="submit" value="mail" class="submit-btn other-mail">Usar mi app de correo</button>
+            </div>
+            <div role="status" aria-live="polite" data-status></div>
+            <textarea data-manual readonly hidden rows="5" aria-label="Texto de la propuesta para copiar"></textarea>
+            <div class="draft-contact"><a href="mailto:shaoscontact@gmail.com?subject=Propuesta%20para%20${channel}">shaoscontact@gmail.com</a><button type="button" data-copy disabled>Copiar propuesta</button></div>
+            <noscript>Escribime directamente al correo de arriba.</noscript>
+            <p class="privacy-note">Tu propuesta se prepara en este dispositivo. <a href="/privacidad">Privacidad</a></p>
+          `;
+  const mail = 'shaoscontact@gmail.com';
   const proposalType = form.querySelector('#proposal-type');
   const serverBudget = form.querySelector('#server-budget');
   const budgetInput = form.querySelector('#budget');
@@ -29,65 +32,62 @@ if (form) {
   proposalType?.addEventListener('change', updateProposalFields);
   updateProposalFields();
 
-  const submit = form.querySelector('[type=submit]');
-  const status = form.querySelector('[data-status]');
-  const backup = form.querySelector('[data-backup]');
-  const copy = form.querySelector('[data-copy]');
-  const address = form.querySelector('[data-direct]');
-  const details = () => Array.from(new FormData(form))
-    .filter(([key,value]) => !key.startsWith('_') && value)
-    .map(([key,value]) => key + ': ' + value).join('\n');
-  function prepareEmail() {
-    const text = details();
-    address.href = 'mailto:' + mail + '?subject=' + encodeURIComponent(form.elements._subject.value)
-      + (encodeURIComponent(text).length < 1600 ? '&body=' + encodeURIComponent(text) : '');
-  }
-  address.addEventListener('click', prepareEmail);
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(details());
-      status.textContent = 'Propuesta copiada. Pegala en tu correo y enviala a ' + mail;
-    } catch {
-      const area = document.createElement('textarea');
-      area.value = details();
-      area.readOnly = true;
-      backup.append(area);
-      area.select();
-      status.textContent = 'Copiá el texto seleccionado y pegalo en tu correo.';
-    }
-  });
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (submit.disabled || form.elements._honey.value) return;
-    const payload = new FormData(form);
-    payload.delete('_next');
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 20000);
-    submit.disabled = true;
-    status.textContent = 'Enviando propuesta…';
-    backup.hidden = true;
-    const fields = Array.from(form.elements).filter(el => !el.disabled && el !== copy);
-    fields.forEach(el => el.disabled = true);
-    try {
-      const response = await fetch('https://formsubmit.co/ajax/' + mail, {
-        method: 'POST', headers: {Accept:'application/json'}, body: payload, signal: controller.signal
-      });
-      if (!response.ok) throw Error();
-      const result = await response.json();
-      if (result.success !== true && result.success !== 'true') throw Error();
-      form.reset();
-      status.textContent = 'El servicio aceptó tu propuesta. ¡Gracias por escribir!';
-    } catch {
-      status.textContent = 'No pudimos confirmar el envío. Tu propuesta sigue acá. Podés copiarla y enviarla por correo.';
-      backup.hidden = false;
-    } finally {
-      clearTimeout(timer);
-      fields.forEach(el => el.disabled = false);
-      submit.disabled = false;
-      updateProposalFields();
-    }
-  });
 
+  const status = form.querySelector('[data-status]');
+  const manual = form.querySelector('[data-manual]');
+  const subject = encodeURIComponent('Propuesta comercial para ' + channel + ' · shaos.site');
+  function compose() {
+    const text = id => form.querySelector('#' + id).value.trim();
+    return ['Hola, Shaos:', '', text('message'), '',
+      'Canal: ' + channel, 'Empresa o proyecto: ' + text('brand'),
+      'Contacto: ' + text('email'), 'Propuesta: ' + proposalType.value,
+      ...(budgetInput.disabled ? [] : ['Presupuesto: USD ' + budgetInput.value])
+    ].join('\r\n');
+  }
+  function openDraft(gmail, body) {
+    const base = gmail
+      ? 'https://mail.google.com/mail/?view=cm&fs=1&to=' + mail + '&su=' + subject
+      : 'mailto:' + mail + '?subject=' + subject;
+    const link = document.createElement('a');
+    link.href = base + (body ? '&body=' + encodeURIComponent(body) : '');
+    if (gmail) link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.click();
+  }
+  const copy = form.querySelector('[data-copy]');
+  function selectText(body) {
+    manual.hidden = false;
+    manual.value = body;
+    manual.focus();
+    manual.select();
+    status.textContent = 'Copiá el texto seleccionado y pegalo en tu correo.';
+  }
+  copy.addEventListener('click', async () => {
+    const body = compose();
+    try {
+      await navigator.clipboard.writeText(body);
+      status.textContent = 'Propuesta copiada. Pegala en tu correo y enviala a ' + mail;
+    } catch { selectText(body); }
+  });
+  form.addEventListener('input', () => {
+    manual.hidden = true;
+    status.textContent = '';
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const gmail = event.submitter?.value !== 'mail';
+    const body = compose();
+    const long = encodeURIComponent(body).length > 1650;
+    if (long && (manual.hidden || manual.value !== body)) {
+      selectText(body);
+      status.textContent = 'El mensaje es largo. Copiá el texto de abajo, volvé a elegir tu correo y pegalo en el borrador.';
+      return;
+    }
+    status.textContent = (long ? 'Pegá el texto en el borrador. ' : '') +
+      'Para terminar, pulsá Enviar en tu correo. Si no se abre, usá Copiar propuesta.';
+    openDraft(gmail, long ? '' : body);
+  });
+  form.querySelectorAll('button').forEach(btn => btn.disabled = false);
 }
 
 const yearLabel = document.querySelector("[data-current-year]");
