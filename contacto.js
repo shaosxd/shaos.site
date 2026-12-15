@@ -7,7 +7,7 @@ if (form) {
     <aside class="media-kit-note contact-direct">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m3 6 9 7 9-7"/></svg>
       <div><strong>Enviame un mensaje</strong>
-        <p>¿Tenés una idea para ${channel}? Escribime a<br><a class="contact-email" href="mailto:shaoscontact@gmail.com?subject=Propuesta%20para%20${channel}">shaoscontact@gmail.com</a></p>
+        <p>¿Tenés una idea para ${channel}? Escribime a<br><a class="contact-email" href="mailto:contact@shaos.site?subject=Propuesta%20para%20${channel}">contact@shaos.site</a></p>
         <nav class="contact-social" aria-label="Redes oficiales de Shaos">
 <a class="network" href="https://kick.com/shaosxd" target="_blank" rel="me noopener noreferrer" style="--glow:91,255,46"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path fill="#53fc18" d="M2 2h7v7h2V6h3V2h8v7h-3v2h-3v2h3v2h3v7h-8v-4h-3v-3H9v7H2z"/></svg><span>Kick</span></a>
 <a class="network" href="https://www.instagram.com/shaosxd/" target="_blank" rel="me noopener noreferrer" style="--glow:255,75,162"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="1" x2=".8" y2="0"><stop stop-color="#ffcf57"/><stop offset=".5" stop-color="#ff397a"/><stop offset="1" stop-color="#b066ff"/></linearGradient></defs><g fill="none" stroke="url(#ig)" stroke-width="2.3"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/></g><circle cx="18" cy="6" r="1.4" fill="#ef68bd"/></svg><span>Instagram</span></a>
@@ -81,7 +81,7 @@ if (form) {
       status.textContent = '¡Gracias! Recibimos tu propuesta para ' + channel + '.';
       status.style.color = 'var(--accent)';
     } catch {
-      status.textContent = 'No pudimos confirmar el envío. Tu propuesta sigue acá. Podés reintentar o escribir a shaoscontact@gmail.com.';
+      status.textContent = 'No pudimos confirmar el envío. Tu propuesta sigue acá. Podés reintentar o escribir a contact@shaos.site.';
       status.style.color = '#ffd5aa';
     } finally {
       clearTimeout(timeout);
