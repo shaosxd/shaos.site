@@ -27,7 +27,7 @@
   </script>
 <link rel="canonical" href="https://shaos.site/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://shaos.site/","name":"Shaos","publisher":{"@type":"Person","@id":"https://shaos.site/shaos#shaos","name":"Shaos","image":"https://shaos.site/assets/skin.png","url":"https://shaos.site/shaos","description":"Shaos es un creador argentino de videos de Minecraft y el youtuber detrás de ShaosMC, Shaoskrr y ShaosXD.","sameAs":["https://www.youtube.com/@ShaosMC","https://www.youtube.com/@Shaoskrr","https://www.youtube.com/@ShaosXD","https://kick.com/shaosxd","https://www.instagram.com/shaosxd/","https://www.tiktok.com/@shaosxd"]}}</script>
-<script>if(location.protocol.startsWith('http')&&location.pathname.endsWith('.html'))history.replaceState(null,'','/'+location.search+location.hash)</script>  <link rel="stylesheet" href="portada.css?v=3">
+<script>if(location.protocol.startsWith('http')&&location.pathname.endsWith('.html'))history.replaceState(null,'','/'+location.search+location.hash)</script>  <link rel="stylesheet" href="portada.css?v=4">
 </head>
 <body>
   <div class="scene" aria-hidden="true"></div>
@@ -37,8 +37,7 @@
   <img src="assets/saludo.jpg" class="sunset" width="1672" height="941" alt="Shaos saluda al atardecer en Minecraft" fetchpriority="high">
   <nav class="toplinks" aria-label="Principal">
     <a class="signature" href="#inicio">SHAOS<i aria-hidden="true"></i></a>
-    <div class="shortcuts"><a href="#canales">Canales</a><a href="#sobre-mi">Sobre mí</a><a href="#redes">Redes</a></div>
-    <a href="#canales" class="talk">Hablemos <span aria-hidden="true">↘</span></a>
+    <div class="shortcuts"><a href="#sobre-mi">Sobre mí</a><a href="#redes">Redes</a><a href="#canales">Canales</a></div>
   </nav>
   <div class="welcome-copy">
     <p class="hello">¡Hola! Soy</p>
@@ -47,8 +46,23 @@
     <a class="explore" href="#canales"><span aria-hidden="true">↓</span> Ver mis canales</a>
   </div>
 </header>
-  <main id="canales" class="home" aria-label="Seleccioná un canal de Shaos">
-    <header class="choose">
+  <main class="home">
+    <section class="bio" id="sobre-mi" aria-labelledby="bio-title">
+      <div class="bio-art"><img src="assets/skin.png" alt="Mi skin de Minecraft con lentes negros y bordes de arcoíris" loading="lazy"></div>
+      <div class="bio-text">
+        <span class="bio-label">Sobre mí</span>
+        <h2 id="bio-title">¿Quién soy?</h2>
+        <p>Soy Shaos, un youtuber argentino. Creo videos de Minecraft en <b>Shaoskrr</b>, <b>ShaosMC</b> y <b>ShaosXD</b>.</p>
+        <p>Todo suele empezar con una pregunta medio absurda. ¿Cuánto duraría en un mundo hecho de TNT? ¿Qué diría un aldeano si lo conectara a un detector de mentiras? Después me toca entrar a Minecraft y averiguarlo.</p>
+        <a href="shaos">Conocé mi perfil <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <nav id="redes" class="shaos-social" aria-label="Redes oficiales de Shaos">
+<a class="network" href="https://kick.com/shaosxd" target="_blank" rel="me noopener noreferrer" style="--glow:91,255,46"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><path fill="#53fc18" d="M2 2h7v7h2V6h3V2h8v7h-3v2h-3v2h3v2h3v7h-8v-4h-3v-3H9v7H2z"/></svg>Kick<span aria-hidden="true">↗</span></a>
+<a class="network" href="https://www.instagram.com/shaosxd/" target="_blank" rel="me noopener noreferrer" style="--glow:255,75,162"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="1" x2=".8" y2="0"><stop stop-color="#ffcf57"/><stop offset=".5" stop-color="#ff397a"/><stop offset="1" stop-color="#b066ff"/></linearGradient></defs><g fill="none" stroke="url(#ig)" stroke-width="2.3"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/></g><circle cx="18" cy="6" r="1.4" fill="#ef68bd"/></svg>Instagram<span aria-hidden="true">↗</span></a>
+<a class="network" href="https://www.tiktok.com/@shaosxd" target="_blank" rel="me noopener noreferrer" style="--glow:37,233,235"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><path fill="#25f4ee" transform="translate(-1 -0.6)" d="M13 2h3.5A5.6 5.6 0 0 0 22 7.5V11a9 9 0 0 1-5.5-1.9V16A6.6 6.6 0 1 1 10 9.4V13a3 3 0 1 0 3 3Z"/><path fill="#fe2c55" transform="translate(1 0.6)" d="M13 2h3.5A5.6 5.6 0 0 0 22 7.5V11a9 9 0 0 1-5.5-1.9V16A6.6 6.6 0 1 1 10 9.4V13a3 3 0 1 0 3 3Z"/><path fill="white" transform="translate(0 0)" d="M13 2h3.5A5.6 5.6 0 0 0 22 7.5V11a9 9 0 0 1-5.5-1.9V16A6.6 6.6 0 1 1 10 9.4V13a3 3 0 1 0 3 3Z"/></svg>TikTok<span aria-hidden="true">↗</span></a>
+</nav>
+    <header class="choose" id="canales">
       <h2>¿Qué <span>canal</span> te interesa?</h2>
     </header>
     <div class="channel-grid">
@@ -109,23 +123,6 @@
         </div>
       </article>
     </div>
-  
-<nav id="redes" class="shaos-social" aria-label="Redes oficiales de Shaos">
-<a class="network" href="https://kick.com/shaosxd" target="_blank" rel="me noopener noreferrer" style="--glow:91,255,46"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><path fill="#53fc18" d="M2 2h7v7h2V6h3V2h8v7h-3v2h-3v2h3v2h3v7h-8v-4h-3v-3H9v7H2z"/></svg>Kick<span aria-hidden="true">↗</span></a>
-<a class="network" href="https://www.instagram.com/shaosxd/" target="_blank" rel="me noopener noreferrer" style="--glow:255,75,162"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="1" x2=".8" y2="0"><stop stop-color="#ffcf57"/><stop offset=".5" stop-color="#ff397a"/><stop offset="1" stop-color="#b066ff"/></linearGradient></defs><g fill="none" stroke="url(#ig)" stroke-width="2.3"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/></g><circle cx="18" cy="6" r="1.4" fill="#ef68bd"/></svg>Instagram<span aria-hidden="true">↗</span></a>
-<a class="network" href="https://www.tiktok.com/@shaosxd" target="_blank" rel="me noopener noreferrer" style="--glow:37,233,235"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><path fill="#25f4ee" transform="translate(-1 -0.6)" d="M13 2h3.5A5.6 5.6 0 0 0 22 7.5V11a9 9 0 0 1-5.5-1.9V16A6.6 6.6 0 1 1 10 9.4V13a3 3 0 1 0 3 3Z"/><path fill="#fe2c55" transform="translate(1 0.6)" d="M13 2h3.5A5.6 5.6 0 0 0 22 7.5V11a9 9 0 0 1-5.5-1.9V16A6.6 6.6 0 1 1 10 9.4V13a3 3 0 1 0 3 3Z"/><path fill="white" transform="translate(0 0)" d="M13 2h3.5A5.6 5.6 0 0 0 22 7.5V11a9 9 0 0 1-5.5-1.9V16A6.6 6.6 0 1 1 10 9.4V13a3 3 0 1 0 3 3Z"/></svg>TikTok<span aria-hidden="true">↗</span></a>
-</nav>
-
-    <section class="bio" id="sobre-mi" aria-labelledby="bio-title">
-      <div class="bio-art"><img src="assets/skin.png" alt="Mi skin de Minecraft con lentes negros y bordes de arcoíris" loading="lazy"></div>
-      <div class="bio-text">
-        <span class="bio-label">Sobre mí</span>
-        <h2 id="bio-title">¡Soy Shaos!</h2>
-        <p>Soy un creador argentino de Minecraft y estoy detrás de <b>Shaoskrr</b>, <b>ShaosMC</b> y <b>ShaosXD</b>.</p>
-        <p>Si alguna vez te preguntaste cuánto durarías en un mundo de TNT o qué pasaría si un aldeano se enfrentara a un detector de mentiras, ya somos dos.</p>
-        <a href="shaos">Conocé mi perfil <span aria-hidden="true">→</span></a>
-      </div>
-    </section>
   </main>
 
   <!-- Mensaje temporal: se usa hasta definir las 3 rutas de contacto. -->
