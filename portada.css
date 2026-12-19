@@ -154,3 +154,12 @@
 .home-footer a{color:#edf1ff;font-size:14px;text-decoration:none;padding:12px 0;font-weight:600}
 .home-footer a:hover{color:#95edff;text-decoration:underline}
 @media(max-width:800px){.home-footer{justify-content:center;text-align:center}.home-footer a{font-size:13px}}
+
+#redes{max-width:820px}
+#redes .network:nth-child(4){--wait:225ms}
+@media(max-width:820px){
+  #redes .shaos-social{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:470px}
+  #redes .network{flex-direction:column;gap:5px;min-height:94px}
+  #redes .network small{position:static;opacity:1;transform:none;font-size:11px}
+  #redes .network span{display:none}
+}

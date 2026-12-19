@@ -211,7 +211,7 @@ body.channel-page .collab-item:hover {
 .contact-social{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .contact-social .network{display:inline-flex;text-decoration:none;align-items:center;gap:6px;border-radius:10px;background:#070b17a6;color:#fff;font-size:12px;font-weight:700;padding:9px 10px;border:1px solid #ffffff20;transition:background .16s,border-color .16s}
 .contact-social .network:is(:hover,:focus-visible){background:rgba(var(--glow),.13);border-color:rgb(var(--glow))}
-@media(max-width:1100px){.contact-social .network{width:42px;height:42px;justify-content:center}.contact-social .network span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
+@media(max-width:1350px){.contact-social .network{width:42px;height:42px;justify-content:center}.contact-social .network span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
 
 .video-card .short-number{background:#080b19e8;border-radius:8px;padding:7px 10px;font-size:12px;letter-spacing:0;display:inline-flex;align-items:center;gap:7px}
 .video-card .video-info{flex-direction:column;align-items:flex-start;gap:9px;flex:1}
@@ -227,3 +227,6 @@ body.channel-page .collab-item:hover {
 .direct-post{background:none;font:inherit;cursor:pointer;padding:10px;border:1px solid currentColor;border-radius:12px}
 @media(prefers-reduced-motion:no-preference){.proposal-success svg{animation:confirm-in .4s ease-out}}
 @keyframes confirm-in{from{opacity:0;transform:scale(.75)}}
+
+@media(min-width:1351px){.contact-social .network{padding-inline:7px;gap:4px}.contact-social{gap:6px}}
+@media(max-width:380px){.contact-social{display:grid;grid-template-columns:repeat(2,42px)}}
